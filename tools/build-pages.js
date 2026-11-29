@@ -31,8 +31,8 @@ const POLICY = {
   returnDays: 7,                // 수령 후 7일 이내 (교환·환불 정책)
   returnFee: 6000,              // 단순 변심 왕복 배송비 (고객 부담)
 };
-// 사전예약 출고 시기: "2027년 1월 순차 출고" → 늦어도 1월 말
-const PREORDER_DATE = '2027-01-31';
+// 사전예약 출고 시기: "2027년 2월 중순 순차 출고(예정)" (12/16 이탈리아 출항 · 해상 약 50일) → 2월 20일 기준
+const PREORDER_DATE = '2027-02-20';
 const isPre = SITE.mode === 'preorder';
 
 const slugOf = p => ({ g100: '100gr', 'nylon-20': 'nylon-2-0' }[p.id] || p.id);
@@ -299,7 +299,7 @@ ${HEADER}
   </section>
   ${looks.length ? `<section class="looks" style="--n:${looks.length}">${looks.map(l => `<img src="/img/p/${l}" alt="${esc(titleOf(p))} 착용 모습" loading="lazy">`).join('')}</section>` : ''}
   <section class="terms">
-    <div><h3>배송</h3><p>${POLICY.freeShipping ? '전 상품 무료배송.' : ''} 재고 상품은 결제 후 ${POLICY.handlingDays[0]}~${POLICY.handlingDays[1]} 영업일 안에 출고합니다.${isPre ? ' 사전예약 상품은 ' + esc(SITE.preorderNotice.split('·')[0].trim()) + ' 순차 출고됩니다.' : ''}</p></div>
+    <div><h3>배송</h3><p>${POLICY.freeShipping ? '전 상품 무료배송.' : ''} 재고 상품은 결제 후 ${POLICY.handlingDays[0]}~${POLICY.handlingDays[1]} 영업일 안에 출고합니다.${isPre ? ' 사전예약 상품은 ' + esc(SITE.preorderNotice) + '입니다. 이탈리아에서 배로 들여오는 일정이라 실제 출고일은 문자로 다시 안내드립니다.' : ''}</p></div>
     <div><h3>교환·반품</h3><p>상품 수령 후 ${POLICY.returnDays}일 이내 고객센터로 접수해 주세요. 단순 변심은 왕복 배송비 ${won(POLICY.returnFee)}을 부담하시고, 불량·오배송은 회사가 부담합니다. <a href="/policy.html#refund">교환·환불 정책</a></p></div>
     <div><h3>정품·A/S</h3><p>엘모컴퍼니가 이탈리아 제조사 Extreme Design srl과 직접 거래해 정식 수입한 제품입니다. 교환·반품·A/S는 국내 고객센터(02-3482-2701)에서 직접 처리합니다.</p></div>
   </section>
