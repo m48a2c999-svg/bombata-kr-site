@@ -96,6 +96,8 @@ const STATIC = [
     en: '<summary>Where is it made?</summary><p>Designed at the head office in Prato, Italy, and made in China. Full details are in each product\'s legal information notice.</p>',
     ja: '<summary>製造国はどこですか？</summary><p>デザインはイタリア・プラートの本社で行い、生産は中国で行われています。詳細は各商品の商品情報提供告示に記載しています。</p>',
     it: '<summary>Dove viene prodotta?</summary><p>Disegnata nella sede di Prato e prodotta in Cina. I dettagli sono nella scheda informativa di ogni prodotto.</p>' }],
+  ['.ft-coll b', { en: 'Collection', ja: 'コレクション', it: 'Collezione' }],
+  ['.ft-coll a[href="bags/"]', { en: 'View all (Korean)', ja: 'すべて見る（韓国語）', it: 'Vedi tutto (coreano)' }],
   ['.ft-links a[href="policy.html#terms"]', { en: 'Terms of Use', ja: '利用規約', it: 'Termini d\'uso' }],
   ['.ft-links a[href="policy.html#privacy"]', { en: '<b style="color:#fff">Privacy Policy</b>', ja: '<b style="color:#fff">個人情報処理方針</b>', it: '<b style="color:#fff">Privacy</b>' }],
   ['.ft-links a[href="policy.html#refund"]', { en: 'Exchange & Refunds', ja: '交換・返金ポリシー', it: 'Cambi e rimborsi' }],
