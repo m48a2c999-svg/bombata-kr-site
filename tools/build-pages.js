@@ -231,7 +231,9 @@ function card(p) {
 function page(p) {
   const url = urlOf(p);
   const title = `${titleOf(p)} | 봄바타`;
-  const desc = `${p.tagline}. 이탈리아 봄바타 ${p.name}(${p.en}) 14~16인치 노트북 가방, ${p.colors.length}가지 색상. ${won(p.price)} · 무료배송 · 이탈리아 본사 직수입.`;
+  // Naver Search Advisor flags descriptions over 80 chars
+  const descLong = `${p.tagline}. 봄바타 ${p.name} 노트북 가방, ${p.colors.length}가지 색상 · ${won(p.price)} · 무료배송`;
+  const desc = [...descLong].length <= 80 ? descLong : `봄바타 ${p.name}(${p.en}) 14~16인치 노트북 가방, ${p.colors.length}가지 색상 · ${won(p.price)} · 무료배송`;
   const thumbs = p.colors.map((c, i) => ({ src: c.img, alt: `${titleOf(p)} ${c.name}`, ci: i }))
     .concat(p.gallery.filter(g => !p.colors.some(c => c.img === g)).slice(0, Math.max(0, 5 - p.colors.length)).map(g => ({ src: g, alt: `${titleOf(p)} 디테일` })));
   const others = PRODUCTS.filter(o => o.id !== p.id);
@@ -328,7 +330,7 @@ ${FOOTER}
 function listPage() {
   const url = `${BASE}/bags/`;
   const title = '봄바타 노트북 가방 컬렉션 | 봄바타 코리아';
-  const desc = '이탈리아 프라토에서 디자인한 봄바타(Bombata) 14~16인치 노트북 가방. 100gr 패딩, 벨루토, 테디, 트위드, 에코 카모시오, 나일론 2.0, 타오르미나 7가지 패브릭. 무료배송 · 본사 직수입.';
+  const desc = '이탈리아 봄바타(Bombata) 14~16인치 노트북 가방 7종. 패딩·벨루토·테디·트위드 등 패브릭 소재, 무료배송 · 본사 직수입.';
   const itemList = {
     '@context': 'https://schema.org', '@type': 'ItemList', name: '봄바타 노트북 가방 컬렉션',
     itemListElement: PRODUCTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: urlOf(p), name: titleOf(p) })),
