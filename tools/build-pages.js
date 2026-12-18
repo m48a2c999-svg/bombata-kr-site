@@ -230,7 +230,7 @@ function card(p) {
 
 function page(p) {
   const url = urlOf(p);
-  const title = `${titleOf(p)} – ${p.tagline} | 봄바타 코리아`;
+  const title = `${titleOf(p)} | 봄바타`;
   const desc = `${p.tagline}. 이탈리아 봄바타 ${p.name}(${p.en}) 14~16인치 노트북 가방, ${p.colors.length}가지 색상. ${won(p.price)} · 무료배송 · 이탈리아 본사 직수입.`;
   const thumbs = p.colors.map((c, i) => ({ src: c.img, alt: `${titleOf(p)} ${c.name}`, ci: i }))
     .concat(p.gallery.filter(g => !p.colors.some(c => c.img === g)).slice(0, Math.max(0, 5 - p.colors.length)).map(g => ({ src: g, alt: `${titleOf(p)} 디테일` })));
@@ -327,7 +327,7 @@ ${FOOTER}
 
 function listPage() {
   const url = `${BASE}/bags/`;
-  const title = '봄바타 노트북 가방 컬렉션 – 이탈리아 패브릭 7종 | 봄바타 코리아';
+  const title = '봄바타 노트북 가방 컬렉션 | 봄바타 코리아';
   const desc = '이탈리아 프라토에서 디자인한 봄바타(Bombata) 14~16인치 노트북 가방. 100gr 패딩, 벨루토, 테디, 트위드, 에코 카모시오, 나일론 2.0, 타오르미나 7가지 패브릭. 무료배송 · 본사 직수입.';
   const itemList = {
     '@context': 'https://schema.org', '@type': 'ItemList', name: '봄바타 노트북 가방 컬렉션',
