@@ -38,3 +38,31 @@ image: /assets/og.jpg?v=2
 인치 표기보다 **노트북 가로·세로 ↔ 가방 수납부(38×26cm)** 비교가 먼저입니다. 봄바타는 14~16인치 노트북에 맞춰 만들었고, 일곱 가지 패브릭(100gr 패딩, 벨루토, 테디, 트위드, 에코 카모시오, 나일론 2.0, 타오르미나) 중에서 고를 수 있습니다.
 
 [컬렉션 보러 가기](/#collection) · [자주 묻는 질문](/#faq)
+
+---
+
+## English — How to choose a laptop bag size between 14 and 16 inches
+
+The most common mistake when buying a laptop bag is trusting the "16-inch" label alone. Laptops with the same screen size have different widths and depths, and every bag brand has a different inner compartment. Compare **measured sizes**, not inches.
+
+### 1. Measure your laptop first
+Close the laptop and measure its width (the longest side) and depth. These match the "dimensions" line on the maker's spec sheet. Screen size in inches is a diagonal, so it does not tell you whether the laptop will fit.
+
+### 2. Compare it with the bag's compartment
+The laptop compartment of a Bombata bag is **38 × 26 cm**. The bag itself measures 43 × 33 × 7 cm and weighs about 0.8 kg (15.6" model, ±1 cm by model). If your laptop is smaller than the compartment, it fits. Bombata recommends 14–16-inch laptops, for example:
+
+- MacBook Pro 14" and 16"
+- MacBook Air 15"
+- Galaxy Book 14" and 15.6"
+
+### 3. Allow for thickness and cases
+At 7 cm deep, the bag also holds a charger, papers and a small pouch. If you use a hard shell case, measure the laptop with the case on.
+
+### 4. Make sure it does not slide around
+A loose laptop knocks its corners. Bombata has an inner **Velcro strap** that holds the laptop in place, plus a mesh pocket and a divided document pocket (varies by model).
+
+### 5. Decide how you will carry it
+Bombata comes with a shoulder strap in the same color as the bag, so you can carry it by hand or over the shoulder.
+
+### In one line
+Compare **your laptop's width × depth with the 38 × 26 cm compartment** before looking at inches. Bombata fits 14–16-inch laptops and comes in seven fabrics: 100gr padded, Velluto, Teddy, Tweed, Eco Camoscio, Nylon 2.0 and Taormina.
