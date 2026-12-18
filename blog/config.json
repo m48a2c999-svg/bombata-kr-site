@@ -1,0 +1,32 @@
+{
+ "base_url": "https://www.bombata.kr",
+ "site_name": "BOMBATA KOREA",
+ "publisher": "엘모컴퍼니 (봄바타 코리아)",
+ "lang": "ko",
+ "blog_title": "봄바타 저널",
+ "blog_nav": "저널",
+ "blog_intro": "이탈리아 프라토에서 온 패브릭 노트북 가방 봄바타 — 소재, 사이즈, 고르는 법, 출근 가방 이야기.",
+ "default_image": "/assets/og.jpg?v=2",
+ "nav": [
+  [
+   "컬렉션",
+   "/#collection"
+  ],
+  [
+   "FAQ",
+   "/#faq"
+  ]
+ ],
+ "theme": {
+  "bg": "#faf7f1",
+  "ink": "#1c1b19",
+  "mute": "#55524c",
+  "line": "#d9d2c5",
+  "accent": "#1f4e5a",
+  "font": "'Instrument Sans','Pretendard',-apple-system,'Apple SD Gothic Neo',sans-serif",
+  "display": "'Instrument Sans','Pretendard',sans-serif"
+ },
+ "head_extra": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link href=\"https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap\" rel=\"stylesheet\">",
+ "cta_html": "<strong>봄바타 패브릭 컬렉션</strong><br>이탈리아 본사 직수입 · 14–16인치 노트북 수납 · 전 상품 무료배송<br><a class=\"btn\" href=\"/#collection\">컬렉션 보기</a>",
+ "footer": "엘모컴퍼니 · 봄바타 코리아 공식 수입원 · <a href=\"/policy.html\">이용안내</a>"
+}
