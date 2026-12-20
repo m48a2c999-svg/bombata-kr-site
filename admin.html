@@ -66,14 +66,16 @@ tr.tot td{background:#1c1b19;color:#fff;font-weight:700}
     <label><input type="checkbox" id="rTest"> 테스트 결제 포함</label>
     <button class="btn line sm" id="csvFactory">공장 발주용 CSV</button>
   </span></h2>
-  <div class="card"><table><thead><tr><th>코드</th><th>상품</th><th>컬러</th><th>공장 표기</th><th class="num">배정 수량</th><th class="num">판매</th><th class="num">남은 재고</th><th>판매율</th><th class="num">매출</th><th>상태</th><th class="num">보충 제안</th></tr></thead><tbody id="report"></tbody></table></div>
+  <div class="card"><table><thead><tr><th>코드</th><th>상품</th><th>컬러</th><th>공장 표기</th><th class="num">1차 입고</th><th class="num">판매</th><th class="num">남은 재고</th><th>판매율</th><th class="num">매출</th><th>상태</th><th class="num">보충 제안</th></tr></thead><tbody id="report"></tbody></table></div>
   <p class="note">· 배정 수량 = 남은 재고 + 홈페이지 판매 누적. 판매·매출은 결제완료 주문 기준이며 취소·환불완료는 뺍니다. 판매가는 한국 판매가(제품별 products.js) 기준입니다.<br>· 보충 제안: 남은 재고가 마감 임박 기준 이하일 때, 판매된 만큼을 다시 들여오는 수량입니다. 공장 발주용 CSV에는 공장 코드와 이탈리아어 컬러명이 들어갑니다.</p>
 
   <h2 id="sec-daily">일별 매출 <span class="tools small">최근 14일 · 결제완료 기준</span></h2>
   <div class="card"><table><thead><tr><th>날짜</th><th class="num">주문</th><th class="num">판매 수량</th><th class="num">매출</th><th style="width:40%"></th></tr></thead><tbody id="daily"></tbody></table></div>
 
-  <h2 id="sec-stock">컬러별 재고 수정 <span class="tools small">남은 수량을 고치고 저장하면 홈페이지에 바로 반영됩니다(최대 1분). 0이면 '품절'로 표시됩니다.</span></h2>
-  <div class="card"><table><thead><tr><th>상품</th><th>코드</th><th>컬러</th><th class="num">남은 수량</th><th class="num">홈페이지 판매 누적</th><th>홈페이지 표시</th><th></th></tr></thead><tbody id="stock"></tbody></table></div>
+  <h2 id="sec-stock">컬러별 재고 수정 <span class="tools small">남은 수량을 고치고 저장하면 홈페이지에 바로 반영됩니다(최대 1분). 0이면 '품절'로 표시됩니다.</span>
+    <span class="tools" style="margin-left:auto"><button class="btn sm" id="applyFirst">1차 입고 수량(210개)으로 맞추기</button></span></h2>
+  <p class="small" style="margin:-4px 0 10px">홈페이지 결제는 자동으로 빠지고, 주문을 「취소」·「환불완료」로 바꾸면 자동으로 되돌아옵니다. <b>스마트스토어에서 팔리거나 반품된 것</b>은 아래 「스마트스토어 판매 −1」·「반품 입고 +1」을 눌러 주세요(같은 210개를 두 곳에서 나눠 팝니다).</p>
+  <div class="card"><table><thead><tr><th>상품</th><th>코드</th><th>컬러</th><th class="num">1차 입고</th><th class="num">남은 수량</th><th class="num">홈페이지 판매 누적</th><th>홈페이지 표시</th><th></th><th>판매·반품 반영</th></tr></thead><tbody id="stock"></tbody></table></div>
 
   <h2 id="sec-orders">주문 · 출고 <span class="tools">
     <select id="fStatus"><option value="DONE">결제완료만</option><option value="ALL">전체(실패·대기 포함)</option></select>
@@ -96,6 +98,17 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const findP = id => P.find(p => p.id === id);
 const colorOf = (id, key) => { const p = findP(id); return p && p.colors.find(c => c.key === key); };
 let KEY = sessionStorage.getItem('bk_admin') || '', DATA = null;
+// 1차 입고 수량 = 주문 43801 / 프로포마 1898 / 상업송장 495 (2026-12-09), 22개 컬러 210개
+const FIRST_ORDER = {
+  g100: { antracite: 8, khaki: 10, blu: 7 },
+  velluto: { nero: 10, blu: 10, petrol: 10, terracotta: 10 },
+  teddy: { antracite: 10, tortora: 10, rosso: 10 },
+  tweed: { nero: 6, ocra: 10, verde: 10, blu: 10 },
+  'eco-camoscio': { blu: 10, tortora: 10, khaki: 10 },
+  'nylon-20': { nero: 10, blu: 10, verde: 10, rosso: 10 },
+  taormina: { giallo: 9 },
+};
+const firstQty = (pid, ck) => (FIRST_ORDER[pid] || {})[ck] ?? null;
 
 async function api(body) {
   const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-admin-key': KEY }, body: JSON.stringify(body) });
@@ -145,8 +158,10 @@ function renderStock() {
     const s = DATA.stock.find(x => x.product_id === p.id && x.color_key === c.key) || { qty: 0, sold: 0, missing: true };
     const tag = s.missing ? '<span class="tag bad">등록 안 됨(품절 처리)</span>' : s.qty === 0 ? '<span class="tag bad">품절</span>' : s.qty <= LOW ? `<span class="tag warn">마감 임박 · ${s.qty}개</span>` : `<span class="tag ok">판매중 · ${s.qty}개</span>`;
     rows.push(`<tr><td>${esc(p.name)}</td><td class="small">${esc(p.code)}</td><td><span class="dot" style="background:${c.hex}"></span>${esc(c.name)} <span class="small">${esc(c.key)}</span></td>
+      <td class="num">${firstQty(p.id, c.key) ?? '—'}</td>
       <td class="num"><input class="q" type="number" min="0" step="1" value="${s.qty}" data-p="${p.id}" data-c="${c.key}"></td><td class="num">${s.sold || 0}</td><td>${tag}</td>
-      <td><button class="btn sm" data-save="${p.id}|${c.key}">저장</button><span class="saved"></span></td></tr>`);
+      <td><button class="btn sm" data-save="${p.id}|${c.key}">저장</button><span class="saved"></span></td>
+      <td style="white-space:nowrap"><button class="btn line sm" data-adj="${p.id}|${c.key}|-1">스마트스토어 판매 −1</button> <button class="btn line sm" data-adj="${p.id}|${c.key}|1">반품 입고 +1</button>${s.note ? `<div class="small">${esc(s.note)}</div>` : ''}</td></tr>`);
   }));
   $('stock').innerHTML = rows.join('');
 }
@@ -165,6 +180,48 @@ $('stock').addEventListener('click', async e => {
     const sv = $('stock').querySelector(`[data-save="${pid}|${ck}"]`).nextElementSibling; sv.textContent = '저장됨';
   } catch (ex) { alert(ex.message); b.disabled = false; }
 });
+
+// 스마트스토어 판매·반품: 최신 수량을 다시 읽고 ±1 해서 저장(기록은 note에 남김)
+$('stock').addEventListener('click', async e => {
+  const b = e.target.closest('[data-adj]'); if (!b) return;
+  const [pid, ck, d] = b.dataset.adj.split('|'); const delta = Number(d);
+  const c = colorOf(pid, ck), p = findP(pid);
+  const what = delta < 0 ? '스마트스토어 판매' : '반품 입고';
+  if (!confirm(`${p.name} · ${c.name}\n${what} ${delta > 0 ? '+1' : '−1'} 반영할까요?`)) return;
+  b.disabled = true;
+  try {
+    const fresh = await api({ action: 'list' }); DATA = fresh;
+    const cur = DATA.stock.find(x => x.product_id === pid && x.color_key === ck) || { qty: 0 };
+    const qty = cur.qty + delta;
+    if (qty < 0) throw new Error('남은 수량이 0이라 더 뺄 수 없습니다.');
+    const stamp = new Date().toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const note = `${stamp} ${what} ${delta > 0 ? '+1' : '−1'} → ${qty}` + (cur.note ? ' | ' + cur.note : '');
+    const { row } = await api({ action: 'setStock', product_id: pid, color_key: ck, qty, note: note.slice(0, 200) });
+    const i = DATA.stock.findIndex(x => x.product_id === pid && x.color_key === ck);
+    i >= 0 ? DATA.stock[i] = row : DATA.stock.push(row);
+    render();
+  } catch (ex) { alert(ex.message); b.disabled = false; }
+});
+// 1차 입고 수량으로 맞추기: 입고 수량 − 홈페이지 실결제 판매(취소·환불 제외)
+$('applyFirst').onclick = async () => {
+  const sm = salesMap(false), plan = [];
+  Object.entries(FIRST_ORDER).forEach(([pid, cs]) => Object.entries(cs).forEach(([ck, n]) => {
+    const sold = (sm[pid + '|' + ck] || { q: 0 }).q;
+    plan.push({ pid, ck, qty: Math.max(0, n - sold), n, sold });
+  }));
+  const total = plan.reduce((a, x) => a + x.qty, 0), soldAll = plan.reduce((a, x) => a + x.sold, 0);
+  if (!confirm(`22개 컬러의 남은 수량을 1차 입고 수량(210개)으로 맞춥니다.\n홈페이지 실결제 판매 ${soldAll}개를 빼서 남은 수량 합계 ${total}개가 됩니다.\n스마트스토어에서 이미 팔린 것이 있으면 저장 후 「스마트스토어 판매 −1」로 빼 주세요.\n진행할까요?`)) return;
+  const btn = $('applyFirst'); btn.disabled = true;
+  try {
+    for (const x of plan) {
+      const { row } = await api({ action: 'setStock', product_id: x.pid, color_key: x.ck, qty: x.qty, note: `1차 입고 ${x.n}개 기준으로 설정(${new Date().toLocaleDateString('ko-KR')})` + (x.sold ? ` · 홈페이지 판매 ${x.sold} 차감` : '') });
+      const i = DATA.stock.findIndex(r => r.product_id === x.pid && r.color_key === x.ck);
+      i >= 0 ? DATA.stock[i] = row : DATA.stock.push(row);
+    }
+    render(); alert(`완료: 22개 컬러, 남은 수량 합계 ${total}개`);
+  } catch (ex) { alert('중간에 멈췄습니다: ' + ex.message + '\n다시 누르면 처음부터 다시 맞춥니다.'); }
+  btn.disabled = false;
+};
 
 function filtered() {
   const st = $('fStatus').value, fu = $('fFul').value, test = $('fTest').checked;
@@ -219,10 +276,11 @@ function reportRows() {
     const group = p.colors.map(c => {
       const st = DATA.stock.find(x => x.product_id === p.id && x.color_key === c.key) || { qty: 0, sold: 0 };
       const sale = sm[p.id + '|' + c.key] || { q: 0, rev: 0 };
-      const alloc = st.qty + (st.sold || 0);
+      const alloc = firstQty(p.id, c.key) ?? (st.qty + (st.sold || 0));
       const status = st.qty === 0 ? '품절' : st.qty <= LOW ? '마감 임박' : '판매중';
       const refill = st.qty <= LOW ? Math.max(0, alloc - st.qty) : 0;
-      return { p, c, alloc, sold: sale.q, left: st.qty, rate: alloc ? sale.q / alloc : 0, rev: sale.rev, status, refill };
+      const sold = firstQty(p.id, c.key) != null ? Math.max(sale.q, alloc - st.qty) : sale.q; // 1차 입고 기준이면 스마트스토어 판매까지 포함
+      return { p, c, alloc, sold, left: st.qty, rate: alloc ? sold / alloc : 0, rev: sale.rev, status, refill };
     });
     rows.push({ p, group });
   });
