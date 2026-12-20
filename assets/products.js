@@ -17,6 +17,7 @@ window.SITE = {
   tossClientKey: 'test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm',
   // 결제 승인 서버 (Supabase Edge Function, 연링크 프로젝트 공유)
   stockUrl: 'https://qoyvpxtvcwkonwdtkdhk.supabase.co/functions/v1/bombata-stock', // 컬러별 남은 수량(관리자 페이지에서 수정)
+  // first: 1차 입고 수량(주문 43801·상업송장 495, 210개). 홈페이지 남은 수량은 재고표 값과 이 수량 중 작은 값으로 표시
   lowStockAt: 5,                 // 이 수량 이하면 '마감 임박' 표시
   confirmUrl: 'https://qoyvpxtvcwkonwdtkdhk.supabase.co/functions/v1/bombata-confirm',
   // 결제 방식: 'portone' = 포트원 경유(KG이니시스 채널, 지금), 'toss' = 토스페이먼츠 결제위젯 직접 연동
@@ -57,9 +58,9 @@ window.PRODUCTS = [
     smartstore: '',
     matImg: 'bombata_100gr_G04.webp',
     colors: [
-      { key: 'antracite', name: '안트라치테 그레이', it: 'Antracite', hex: '#6c6b67', img: 'bombata_100gr_15_18.webp' },
-      { key: 'khaki', name: '베르데 카키', it: 'Verde Khaki', hex: '#4f5a3a', img: 'bombata_100gr_15_29.webp' },
-      { key: 'blu', name: '블루 스쿠로', it: 'Blu scuro', hex: '#22305a', img: 'bombata_100gr_15_11.webp' },
+      { key: 'antracite', first: 8, name: '안트라치테 그레이', it: 'Antracite', hex: '#6c6b67', img: 'bombata_100gr_15_18.webp' },
+      { key: 'khaki', first: 10, name: '베르데 카키', it: 'Verde Khaki', hex: '#4f5a3a', img: 'bombata_100gr_15_29.webp' },
+      { key: 'blu', first: 7, name: '블루 스쿠로', it: 'Blu scuro', hex: '#22305a', img: 'bombata_100gr_15_11.webp' },
     ],
     looks: ['bombata_100gr_G06.webp', 'bombata_100gr_G07.webp', 'bombata_100gr_G08.webp'],   // 모델 착용 사진 (bombata.it)
     gallery: ['bombata_100gr_G02.webp', 'bombata_100gr_G03.webp', 'bombata_100gr_G01.webp', 'bombata_100gr_G04.webp'],
@@ -81,10 +82,10 @@ window.PRODUCTS = [
     smartstore: '',
     matImg: 'bombata_Velluto_G02.webp',
     colors: [
-      { key: 'terracotta', name: '테라코타', it: 'Terracotta', hex: '#b5532e', img: 'bombata_Velluto_15_32.webp' },
-      { key: 'nero', name: '네로 블랙', it: 'Nero', hex: '#1e1e20', img: 'bombata_Velluto_15_4.webp' },
-      { key: 'blu', name: '블루 스쿠로', it: 'Blu scuro', hex: '#1f2a44', img: 'bombata_Velluto_15_11.webp' },
-      { key: 'petrol', name: '블루 페트롤리오', it: 'Blu petrolio', hex: '#22524f', img: 'bombata_Velluto_15_25.webp' },
+      { key: 'terracotta', first: 10, name: '테라코타', it: 'Terracotta', hex: '#b5532e', img: 'bombata_Velluto_15_32.webp' },
+      { key: 'nero', first: 10, name: '네로 블랙', it: 'Nero', hex: '#1e1e20', img: 'bombata_Velluto_15_4.webp' },
+      { key: 'blu', first: 10, name: '블루 스쿠로', it: 'Blu scuro', hex: '#1f2a44', img: 'bombata_Velluto_15_11.webp' },
+      { key: 'petrol', first: 10, name: '블루 페트롤리오', it: 'Blu petrolio', hex: '#22524f', img: 'bombata_Velluto_15_25.webp' },
     ],
     looks: ['bombata_Velluto_G04.webp', 'bombata_Velluto_G05.webp', 'bombata_Velluto_G06.webp'],   // 모델 착용 사진 (bombata.it)
     gallery: ['bombata_Velluto_G03.webp', 'bombata_Velluto_G01.webp', 'bombata_Velluto_G02.webp'],
@@ -106,9 +107,9 @@ window.PRODUCTS = [
     smartstore: '',
     matImg: 'bombata_teddy_G05.webp',
     colors: [
-      { key: 'antracite', name: '안트라치테 그레이', it: 'Antracite', hex: '#56585b', img: 'bombata_teddy_15_16.webp' },
-      { key: 'tortora', name: '토르토라 토프', it: 'Tortora', hex: '#8e8572', img: 'bombata_teddy_15_21.webp' },
-      { key: 'rosso', name: '로쏘 보르고냐', it: 'Rosso borgogna', hex: '#6b2230', img: 'bombata_teddy_15_30.webp' },
+      { key: 'antracite', first: 10, name: '안트라치테 그레이', it: 'Antracite', hex: '#56585b', img: 'bombata_teddy_15_16.webp' },
+      { key: 'tortora', first: 10, name: '토르토라 토프', it: 'Tortora', hex: '#8e8572', img: 'bombata_teddy_15_21.webp' },
+      { key: 'rosso', first: 10, name: '로쏘 보르고냐', it: 'Rosso borgogna', hex: '#6b2230', img: 'bombata_teddy_15_30.webp' },
     ],
     looks: ['bombata_teddy_G02.webp', 'bombata_teddy_G03.webp'],   // 모델 착용 사진 (bombata.it)
     gallery: ['bombata_teddy_G04.webp', 'bombata_teddy_G05.webp', 'bombata_teddy_G01.webp'],
@@ -130,10 +131,10 @@ window.PRODUCTS = [
     smartstore: '',
     matImg: 'bombata_Tweed_G04.webp',
     colors: [
-      { key: 'ocra', name: '지알로 머스터드', it: 'Giallo', hex: '#c9962e', img: 'bombata_Tweed_15_6.webp' },
-      { key: 'blu', name: '블루 스쿠로', it: 'Blu scuro', hex: '#26304f', img: 'bombata_Tweed_15_11.webp' },
-      { key: 'verde', name: '베르데 그린', it: 'Verde', hex: '#1f5a4a', img: 'bombata_Tweed_15_7.webp' },
-      { key: 'nero', name: '네로 블랙', it: 'Nero', hex: '#222326', img: 'bombata_Tweed_15_4.webp' },
+      { key: 'ocra', first: 10, name: '지알로 머스터드', it: 'Giallo', hex: '#c9962e', img: 'bombata_Tweed_15_6.webp' },
+      { key: 'blu', first: 10, name: '블루 스쿠로', it: 'Blu scuro', hex: '#26304f', img: 'bombata_Tweed_15_11.webp' },
+      { key: 'verde', first: 10, name: '베르데 그린', it: 'Verde', hex: '#1f5a4a', img: 'bombata_Tweed_15_7.webp' },
+      { key: 'nero', first: 6, name: '네로 블랙', it: 'Nero', hex: '#222326', img: 'bombata_Tweed_15_4.webp' },
     ],
     looks: ['bombata_Tweed_G07.webp'],   // 모델 착용 사진 (bombata.it)
     gallery: ['bombata_Tweed_G05.webp', 'bombata_Tweed_G06.webp', 'bombata_Tweed_G03.webp', 'bombata_Tweed_G01.webp'],
@@ -155,9 +156,9 @@ window.PRODUCTS = [
     smartstore: '',
     matImg: 'bombata_Eco-Camoscio_g01.webp',
     colors: [
-      { key: 'tortora', name: '마로네 브라운', it: 'Marrone', en: 'Brown', ja: 'ブラウン', hex: '#a8692f', img: 'bombata-Eco-Camoscio_15_11.webp' },
-      { key: 'blu', name: '블루 스쿠로', it: 'Blu scuro', hex: '#243049', img: 'bombata-Eco-Camoscio_15_29.webp' },
-      { key: 'khaki', name: '베르데 카키', it: 'Verde Khaki', hex: '#5d6146', img: 'bombata-Eco-Camoscio_15_12.webp' },
+      { key: 'tortora', first: 10, name: '마로네 브라운', it: 'Marrone', en: 'Brown', ja: 'ブラウン', hex: '#a8692f', img: 'bombata-Eco-Camoscio_15_11.webp' },
+      { key: 'blu', first: 10, name: '블루 스쿠로', it: 'Blu scuro', hex: '#243049', img: 'bombata-Eco-Camoscio_15_29.webp' },
+      { key: 'khaki', first: 10, name: '베르데 카키', it: 'Verde Khaki', hex: '#5d6146', img: 'bombata-Eco-Camoscio_15_12.webp' },
     ],
     looks: ['bombata_Eco-Camoscio_g02.webp', 'bombata_Eco-Camoscio_g03.webp', 'bombata_Eco-Camoscio_g04.webp'],   // 모델 착용 사진 (bombata.it)
     gallery: ['bombata_Eco-Camoscio_g01.webp'],
@@ -179,10 +180,10 @@ window.PRODUCTS = [
     smartstore: '',
     matImg: 'bombata_Nylon-2.0_G03.webp',
     colors: [
-      { key: 'nero', name: '네로 블랙', it: 'Nero', hex: '#1d1d1f', img: 'bombata_Nylon-2.0_15_4.webp' },
-      { key: 'blu', name: '블루 스쿠로', it: 'Blu scuro', hex: '#1f2a44', img: 'bombata_Nylon-2.0_15_11.webp' },
-      { key: 'rosso', name: '로쏘 보르고냐', it: 'Rosso borgogna', hex: '#6b1e2a', img: 'bombata_Nylon-2.0_15_30.webp' },
-      { key: 'verde', name: '베르데 카키', it: 'Verde Kaki', en: 'Khaki green', ja: 'カーキグリーン', hex: '#4a5a3a', img: 'bombata_Nylon-2.0_15_7.webp' },
+      { key: 'nero', first: 10, name: '네로 블랙', it: 'Nero', hex: '#1d1d1f', img: 'bombata_Nylon-2.0_15_4.webp' },
+      { key: 'blu', first: 10, name: '블루 스쿠로', it: 'Blu scuro', hex: '#1f2a44', img: 'bombata_Nylon-2.0_15_11.webp' },
+      { key: 'rosso', first: 10, name: '로쏘 보르고냐', it: 'Rosso borgogna', hex: '#6b1e2a', img: 'bombata_Nylon-2.0_15_30.webp' },
+      { key: 'verde', first: 10, name: '베르데 카키', it: 'Verde Kaki', en: 'Khaki green', ja: 'カーキグリーン', hex: '#4a5a3a', img: 'bombata_Nylon-2.0_15_7.webp' },
     ],
     looks: [],   // 모델 착용 사진 (bombata.it)
     gallery: ['bombata_Nylon-2.0_G03.webp', 'bombata_Nylon-2.0_G06.webp', 'bombata_Nylon-2.0_G01.webp', 'bombata_Nylon-2.0_G02.webp'],
@@ -204,7 +205,7 @@ window.PRODUCTS = [
     smartstore: '',
     matImg: 'bombata_Taormina_G01.webp',
     colors: [
-      { key: 'giallo', name: '지알로 (멀티 컬러)', it: 'Giallo', hex: '#b58c55', img: 'bombata_Taormina_15.webp' },
+      { key: 'giallo', first: 9, name: '지알로 (멀티 컬러)', it: 'Giallo', hex: '#b58c55', img: 'bombata_Taormina_15.webp' },
     ],
     looks: [],   // 모델 착용 사진 (bombata.it)
     gallery: ['bombata_Taormina_G01.webp', 'bombata_Taormina_G02.webp'],

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>stock</title></head>
+<body>
+<script>
+// 엘모컴퍼니 쇼핑몰 공용 재고 다리 — riamenorca.kr 같은 다른 도메인 페이지가 이 페이지를 숨은 창으로 열면,
+// 남은 수량(개인정보 없음)을 읽어 부모 페이지에만 넘겨 줍니다. 재고는 bombata.kr/admin.html 에서 관리.
+(async () => {
+  const PARENTS = ['https://www.riamenorca.kr', 'https://riamenorca.kr'];
+  if (window.parent === window) return;
+  let ref = ''; try { ref = new URL(document.referrer).origin; } catch (e) {}
+  const target = PARENTS.includes(ref) ? ref : PARENTS[0];
+  try {
+    const r = await fetch('https://qoyvpxtvcwkonwdtkdhk.supabase.co/functions/v1/bombata-stock', { cache: 'no-store' });
+    if (!r.ok) return;
+    const all = (await r.json()).stock || {}, stock = {};
+    Object.keys(all).forEach(k => { if (k.startsWith('ria-')) stock[k] = all[k]; });
+    window.parent.postMessage({ type: 'elmo-stock', stock }, target);
+  } catch (e) {}
+})();
+</script>
+</body></html>

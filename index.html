@@ -780,7 +780,7 @@ footer{background:#111}
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn">장바구니 보기</button></div>
 
 <script src="assets/i18n.js?v=20261129b"></script>
-<script src="assets/products.js?v=20261129a"></script>
+<script src="assets/products.js?v=20261220a"></script>
 <script>
 (() => {
 'use strict';
@@ -895,7 +895,9 @@ requestAnimationFrame(frame);
    ========================================================= */
 let STOCK = null; // { productId: { colorKey: qty } } — 못 불러오면 null(수량 표시 없이 판매)
 const LOW = S.lowStockAt || 5;
-function avail(id, key) { if (!STOCK) return null; const v = STOCK[id] && STOCK[id][key]; return typeof v === 'number' ? v : 0; }
+// 남은 수량 = 재고표 값, 단 1차 입고 수량(first)을 넘지 않게. 0이면 품절 표시
+function firstOf(id, key) { const p = (window.PRODUCTS || []).find(x => x.id === id); const c = p && p.colors.find(x => x.key === key); return c && typeof c.first === 'number' ? c.first : null; }
+function avail(id, key) { if (!STOCK) return null; const v = STOCK[id] && STOCK[id][key]; const n = typeof v === 'number' ? v : 0; const f = firstOf(id, key); return f === null ? n : Math.min(n, f); }
 function maxQ(id, key) { const a = avail(id, key); return a === null ? 10 : Math.min(10, a); }
 function allOut(p) { return !!STOCK && p.colors.every(c => avail(p.id, c.key) === 0); }
 function stockLabel(a) { return a === null ? '' : a === 0 ? t('soldOut') : a <= LOW ? t('lowLeft', { n: a }) : t('left', { n: a }); }

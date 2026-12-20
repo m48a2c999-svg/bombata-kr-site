@@ -126,7 +126,7 @@ details.cost summary{cursor:pointer;font-weight:600}
   </div>
 </div>
 
-<script src="assets/products.js?v=20261129a"></script>
+<script src="assets/products.js?v=20261220a"></script>
 <script>
 const S = window.SITE, P = window.PRODUCTS;
 const API = S.stockUrl;
@@ -155,8 +155,15 @@ async function api(body) {
   if (!r.ok) { const e = new Error(j.message || ('오류 ' + r.status)); e.status = r.status; throw e; }
   return j;
 }
+// 재고표 값이 1차 입고 수량보다 크면(예전 25개 설정) 입고 수량으로 보고 계산 — 홈페이지 표시와 같은 규칙
+function normStock() {
+  (DATA.stock || []).forEach(r => {
+    const f = firstQty(r.product_id, r.color_key) ?? (String(r.product_id).startsWith('ria-') ? 3 : null);
+    if (f !== null && r.qty > f) r.qty = f;
+  });
+}
 async function load() {
-  DATA = await api({ action: 'list' });
+  DATA = await api({ action: 'list' }); normStock();
   $('login').hidden = true; $('app').hidden = false;
   $('at').textContent = new Date().toLocaleString('ko-KR') + ' 기준';
   render();
@@ -230,7 +237,7 @@ $('stock').addEventListener('click', async e => {
   if (!confirm(`${p.name} · ${c.name}\n${what} ${delta > 0 ? '+1' : '−1'} 반영할까요?`)) return;
   b.disabled = true;
   try {
-    const fresh = await api({ action: 'list' }); DATA = fresh;
+    const fresh = await api({ action: 'list' }); DATA = fresh; normStock();
     const cur = DATA.stock.find(x => x.product_id === pid && x.color_key === ck) || { qty: 0 };
     const qty = cur.qty + delta;
     if (qty < 0) throw new Error('남은 수량이 0이라 더 뺄 수 없습니다.');
@@ -426,8 +433,8 @@ function units(b) {
     }));
   } else {
     RIA.products.forEach(p => RIA.sizes.forEach(z => {
-      const st = stRow(p.id, z), first = RIA.perSize, left = st ? st.qty : 0;
-      out.push({ model: p.name, mid: p.id, label: z, price: p.price, first, left, has: !!st, webQ: 0, webRev: 0, ssQ: st ? Math.max(0, first - left) : 0 });
+      const st = stRow(p.id, z), first = RIA.perSize, left = st ? st.qty : first;
+      out.push({ model: p.name, mid: p.id, label: z, price: p.price, first, left, has: true, webQ: 0, webRev: 0, ssQ: Math.max(0, first - left) });
     }));
   }
   return out;
@@ -493,7 +500,7 @@ function renderStats() {
   const top = R.U.filter(u => u.webQ + u.ssQ > 0).sort((a, b) => (b.webQ + b.ssQ) - (a.webQ + a.ssQ)).slice(0, 8), tmax = Math.max(1, ...top.map(u => u.webQ + u.ssQ));
   $('sTop').innerHTML = top.length ? top.map(u => `<div class="hbar"><span>${esc(u.model.replace(/ \(.*\)| 노트북 가방/g, ''))}<br><span class="small">${esc(BRAND === 'ria' ? u.label + ' 사이즈' : u.label)}</span></span><div class="bar"><i style="width:${(u.webQ + u.ssQ) / tmax * 100}%"></i></div><span class="v">${u.webQ + u.ssQ}개</span></div>`).join('')
     : '<div class="hbar"><span class="small">아직 판매 없음</span><span></span><span></span></div>';
-  $('brandNote').textContent = R.missing ? `재고 등록 안 된 항목 ${R.missing}개 — 아래 「1차 입고 수량으로 맞추기」를 한 번 눌러 주세요.` : '';
+  $('brandNote').textContent = R.missing ? `재고 등록 안 된 항목 ${R.missing}개 — 「1차 입고 수량으로 맞추기」를 한 번 눌러 주세요.` : '';
   renderCost();
 }
 function renderCost() {
@@ -524,8 +531,8 @@ try { const sb = localStorage.getItem('elmo_brand'); if (sb === 'ria' || sb === 
 function renderRiaStock() {
   const rows = [];
   RIA.products.forEach(p => RIA.sizes.forEach(z => {
-    const s = stRow(p.id, z) || { qty: 0, missing: true };
-    const tag = s.missing ? '<span class="tag bad">등록 안 됨</span>' : s.qty === 0 ? '<span class="tag bad">품절</span>' : s.qty === 1 ? '<span class="tag warn">1켤레 남음</span>' : `<span class="tag ok">${s.qty}켤레</span>`;
+    const s = stRow(p.id, z) || { qty: RIA.perSize };
+    const tag = s.qty === 0 ? '<span class="tag bad">품절</span>' : s.qty === 1 ? '<span class="tag warn">1켤레 남음</span>' : `<span class="tag ok">${s.qty}켤레</span>`;
     rows.push(`<tr><td>${esc(p.name)} <span class="small">${esc(p.group)}</span></td><td class="small">${esc(p.ref)}</td><td>${z}</td><td class="num">${RIA.perSize}</td>
       <td class="num"><input class="q" type="number" min="0" step="1" value="${s.qty}" data-p="${p.id}" data-c="${z}"></td><td>${tag}</td>
       <td><button class="btn sm" data-save="${p.id}|${z}">저장</button><span class="saved"></span></td>
@@ -546,8 +553,8 @@ $('riaStock').addEventListener('click', async e => {
   btn.disabled = true;
   try {
     if (adj) {
-      DATA = await api({ action: 'list' });
-      const cur = stRow(pid, z) || { qty: 0 };
+      DATA = await api({ action: 'list' }); normStock();
+      const cur = stRow(pid, z) || { qty: RIA.perSize };
       qty = cur.qty + Number(d);
       if (qty < 0) throw new Error('남은 수량이 0이라 더 뺄 수 없습니다.');
       const stamp = new Date().toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
