@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>봄바타 코리아 · 재고·주문 관리</title>
+<title>엘모컴퍼니 쇼핑몰 관리 · 봄바타·리아</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -44,7 +44,18 @@ tr.sub td{background:#fbf9f5;font-weight:600}
 tr.tot td{background:#1c1b19;color:#fff;font-weight:700}
 .bar{position:relative;height:6px;background:#eee8dc;border-radius:3px;min-width:70px;margin-top:4px}.bar i{position:absolute;left:0;top:0;bottom:0;background:#a8874f;border-radius:3px}
 .nav{display:flex;gap:6px;margin-top:22px;flex-wrap:wrap}.nav a{font-size:13px;padding:7px 14px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px #e6dfd2;color:#1c1b19;text-decoration:none}
-@media (max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.brandsw{display:inline-flex;background:#fff;border-radius:999px;box-shadow:0 0 0 1px #e6dfd2;padding:3px;gap:2px}
+.brandsw button{border:0;background:none;padding:7px 16px;border-radius:999px;cursor:pointer;font-weight:600;color:#7a7468}
+.brandsw button.on{background:#1c1b19;color:#fff}
+.kpi.big b{font-size:26px}.up{color:#24683a}.down{color:#a3271b}.kpi b span{font-size:inherit}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hbar{display:grid;grid-template-columns:110px 1fr 120px;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid #efe9de;font-size:13px}
+.hbar .bar{height:12px;margin:0}.hbar .v{text-align:right;font-variant-numeric:tabular-nums}
+details.cost{background:#fff;border-radius:14px;box-shadow:0 0 0 1px #e6dfd2;padding:12px 16px;margin-top:12px}
+details.cost summary{cursor:pointer;font-weight:600}
+.costgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 14px;margin-top:12px}
+.costgrid label{font-size:12px;color:#7a7468;display:flex;flex-direction:column;gap:4px}.costgrid input{width:100%}
+@media (max-width:860px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.costgrid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -56,11 +67,38 @@ tr.tot td{background:#1c1b19;color:#fff;font-weight:700}
 </div>
 
 <div id="app" class="wrap" hidden>
-  <h1>봄바타 코리아 · 재고·주문 관리 <small id="at"></small>
+  <h1>엘모컴퍼니 쇼핑몰 관리 <small id="at"></small>
     <span style="margin-left:auto" class="tools"><a class="btn line sm" href="./" target="_blank" style="display:inline-flex;align-items:center;text-decoration:none">홈페이지 보기</a><button class="btn sm" id="reload">새로고침</button><button class="btn line sm" id="logout">로그아웃</button></span>
   </h1>
-  <div class="kpis" id="kpis"></div>
-  <div class="nav"><a href="#sec-report">판매·재고 현황표</a><a href="#sec-daily">일별 매출</a><a href="#sec-stock">재고 수정</a><a href="#sec-orders">주문·출고</a></div>
+  <div style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <div class="brandsw" id="brandsw"><button data-b="bombata" class="on">봄바타 코리아</button><button data-b="ria">리아 메노르카</button></div>
+    <span class="small" id="brandNote"></span>
+  </div>
+
+  <h2 id="sec-stats">매출·이익 통계 <span class="tools small" id="statsAt"></span></h2>
+  <div class="kpis" id="sKpis" style="margin-top:0"></div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="card"><table style="min-width:0"><thead><tr><th>판매 채널</th><th class="num">수량</th><th class="num">매출</th><th class="num">순이익(추정)</th></tr></thead><tbody id="sChannel"></tbody></table></div>
+    <div class="card"><table style="min-width:0"><thead><tr><th>투자·회수</th><th class="num">금액</th></tr></thead><tbody id="sInvest"></tbody></table></div>
+  </div>
+  <div class="card" style="margin-top:12px"><table><thead><tr><th>모델</th><th class="num">입고</th><th class="num">판매</th><th class="num">남은</th><th>판매율</th><th class="num">매출</th><th class="num">순이익(추정)</th><th class="num">남은 재고 가치(원가)</th></tr></thead><tbody id="sModel"></tbody></table></div>
+  <div class="grid2" style="margin-top:12px">
+    <div class="card"><div class="small" style="padding:12px 14px 4px;font-weight:600;color:#1c1b19">월별 매출</div><div id="sMonth"></div></div>
+    <div class="card"><div class="small" style="padding:12px 14px 4px;font-weight:600;color:#1c1b19">많이 팔린 순서</div><div id="sTop"></div></div>
+  </div>
+  <details class="cost" id="costBox"><summary>비용·수수료 설정 <span class="small">(추정값 포함 — 실제 금액이 나오면 고치세요. 이 컴퓨터 브라우저에 저장됩니다)</span></summary><div class="costgrid" id="costGrid"></div>
+    <p class="note" id="costNote"></p></details>
+
+  <div data-brand="ria" hidden>
+    <h2 id="sec-ria-stock">리아 재고 (모델·사이즈별) <span class="tools"><button class="btn sm" id="applyRia">1차 입고 수량(81켤레)으로 맞추기</button></span></h2>
+    <p class="small" style="margin:-4px 0 10px">리아는 아직 홈페이지 결제가 없어 판매·반품은 버튼으로 반영합니다(스마트스토어 등). 입고 예정 2027년 4월 초.</p>
+    <div class="card"><table><thead><tr><th>모델</th><th>품번</th><th>사이즈</th><th class="num">1차 입고</th><th class="num">남은 수량</th><th>표시</th><th></th><th>판매·반품 반영</th></tr></thead><tbody id="riaStock"></tbody></table></div>
+  </div>
+
+  <div data-brand="bombata">
+  <h2 style="margin-top:36px">봄바타 운영 현황</h2>
+  <div class="kpis" id="kpis" style="margin-top:0"></div>
+  <div class="nav"><a href="#sec-stats">매출·이익 통계</a><a href="#sec-report">판매·재고 현황표</a><a href="#sec-daily">일별 매출</a><a href="#sec-stock">재고 수정</a><a href="#sec-orders">주문·출고</a></div>
 
   <h2 id="sec-report">판매·재고 현황표 <span class="tools">
     <label><input type="checkbox" id="rTest"> 테스트 결제 포함</label>
@@ -85,6 +123,7 @@ tr.tot td{background:#1c1b19;color:#fff;font-weight:700}
   </span></h2>
   <div class="card"><table><thead><tr><th>주문일시</th><th>주문번호</th><th>받는 분</th><th>상품</th><th class="num">금액</th><th>결제</th><th>출고상태</th><th>송장번호</th><th>배송지</th></tr></thead><tbody id="orders"></tbody></table></div>
   <p class="note">· 출고상태를 '취소' 또는 '환불완료'로 바꾸면 그 주문 수량이 재고에 자동으로 되돌아갑니다(한 번만).<br>· 고객 결제 취소(환불) 자체는 토스페이먼츠 상점관리자에서 처리해야 합니다. 이 화면은 기록·재고만 바꿉니다.<br>· 고객 개인정보가 보이는 화면입니다. 공용 PC에서는 사용 후 로그아웃하세요.</p>
+  </div>
 </div>
 
 <script src="assets/products.js?v=20261129a"></script>
@@ -134,13 +173,14 @@ FUL.forEach(f => $('fFul').insertAdjacentHTML('beforeend', `<option>${f}</option
 ['fStatus', 'fFul', 'fTest'].forEach(id => $(id).onchange = renderOrders);
 $('rTest').onchange = () => { renderReport(); renderDaily(); };
 
-function render() { renderKpis(); renderReport(); renderDaily(); renderStock(); renderOrders(); }
+function render() { renderKpis(); renderReport(); renderDaily(); renderStock(); renderOrders(); applyBrand(); }
 function renderKpis() {
   const done = DATA.orders.filter(o => o.status === 'DONE');
   const real = salesOrders(false), withTest = salesOrders(true);
   const today = new Date().toDateString();
-  const out = DATA.stock.filter(s => s.qty === 0).length;
-  const left = DATA.stock.reduce((a, s) => a + s.qty, 0);
+  const cur = DATA.stock.filter(s => P.some(p => p.id === s.product_id && p.colors.some(c => c.key === s.color_key)));
+  const out = cur.filter(s => s.qty === 0).length;
+  const left = cur.reduce((a, s) => a + s.qty, 0);
   const qty = os => os.reduce((a, o) => a + (o.items || []).reduce((b, i) => b + i.q, 0), 0);
   const k = [
     ['실결제 매출(누적)', won(real.reduce((a, o) => a + o.amount, 0)), `테스트 포함 ${won(withTest.reduce((a, o) => a + o.amount, 0))}`],
@@ -339,6 +379,200 @@ $('csv').onclick = () => {
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   a.download = `봄바타_출고목록_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
 };
+
+/* ================= 매출·이익 통계 (봄바타·리아 공통) ================= */
+// 리아 1차 주문(Order 73350, 2026-12-15): 9종 × 사이즈 36·37·38 × 3켤레 = 81켤레, 입고 예정 2027년 4월 초
+const RIA = {
+  sizes: ['36', '37', '38'], perSize: 3,
+  products: [
+    { id: 'ria-p01', ref: '20002-S2', name: '메탈그레인 카라라 플랫', group: '납작굽 플랫', price: 129000 },
+    { id: 'ria-p02', ref: '21224-S2', name: '피치 글리터 플랫', group: '납작굽 플랫', price: 129000 },
+    { id: 'ria-p03', ref: '20002-S2', name: '머스타드 스웨이드 플랫', group: '납작굽 플랫', price: 129000 },
+    { id: 'ria-p04', ref: '33200-27803', name: '우븐 오닉스 코르크 웨지', group: '낮은 코르크 웨지', price: 189000 },
+    { id: 'ria-p05', ref: '33200-27803', name: '우븐 카라라 코르크 웨지', group: '낮은 코르크 웨지', price: 189000 },
+    { id: 'ria-p06', ref: '33200-27062', name: '리도 로사 코르크 웨지', group: '낮은 코르크 웨지', price: 169000 },
+    { id: 'ria-p07', ref: '34051-N', name: '호라이즌 플래시 스팽글 하이 웨지', group: '하이 웨지', price: 189000 },
+    { id: 'ria-p08', ref: '34051', name: '샴페인 글리터 하이 웨지', group: '하이 웨지', price: 189000 },
+    { id: 'ria-p09', ref: '37500', name: '브론즈 오닉스 하이 웨지', group: '하이 웨지', price: 169000 },
+  ],
+};
+// 비용 기본값 — 확정된 것과 추정을 나눠 표시. 실제 금액이 나오면 설정 칸에서 고치면 됩니다.
+const COST_DEFAULT = {
+  bombata: { goods: 6316263, duty: 500000, other: 450000, extra: 0, feeWeb: 3.4, feeSS: 5.6, ship: 3500, pack: 1000, ssDisc: 0 },
+  ria: { goods: 4575825, duty: 0, other: 800000, extra: 0, feeWeb: 3.4, feeSS: 5.6, ship: 3500, pack: 1500, ssDisc: 0 },
+};
+const COST_LABEL = [
+  ['goods', '상품·운임 송금액 (원)'], ['duty', '관세 (원)'], ['other', '통관·국내 운송·관세사 (원)'], ['extra', '기타 비용 — 박스·더스트백 등 (원)'],
+  ['feeWeb', '홈페이지 결제 수수료 (%)'], ['feeSS', '스마트스토어 수수료 (%)'], ['ship', '택배비 1건 (원)'], ['pack', '포장비 1개 (원)'], ['ssDisc', '스마트스토어 평균 할인 (%)'],
+];
+const COST_NOTE = {
+  bombata: '확정: 송금액 6,316,263원(12/4 KB 송금, 운임 포함). 추정: 관세 약 50만 원(8%), 통관·운송 45만 원 — 통관 후 실제 금액으로 고치세요.',
+  ria: '모두 추정: 상품 €3,050.55 × 1,500원, 운송·통관 80만 원(FCA라 운임 별도), 관세 0원(한-EU FTA 원산지 신고 전제) — 송금·통관 후 실제 금액으로 고치세요.',
+};
+let BRAND = 'bombata';
+const costOf = b => { let o = {}; try { o = JSON.parse(localStorage.getItem('elmo_cost_' + b) || '{}'); } catch (e) {} return { ...COST_DEFAULT[b], ...o }; };
+const saveCost = (b, o) => { try { localStorage.setItem('elmo_cost_' + b, JSON.stringify(o)); } catch (e) {} };
+const stRow = (pid, k) => (DATA.stock.find(x => x.product_id === pid && x.color_key === k) || null);
+
+// 브랜드별 판매 단위(컬러·사이즈) 목록
+function units(b) {
+  const out = [];
+  if (b === 'bombata') {
+    const sm = salesMap(false);
+    P.forEach(p => p.colors.forEach(c => {
+      const st = stRow(p.id, c.key), first = firstQty(p.id, c.key) ?? 0, left = st ? st.qty : 0;
+      const web = sm[p.id + '|' + c.key] || { q: 0, rev: 0 };
+      out.push({ model: p.name, mid: p.id, label: c.name, price: p.price, first, left, has: !!st, webQ: web.q, webRev: web.rev, ssQ: st ? Math.max(0, first - left - web.q) : 0 });
+    }));
+  } else {
+    RIA.products.forEach(p => RIA.sizes.forEach(z => {
+      const st = stRow(p.id, z), first = RIA.perSize, left = st ? st.qty : 0;
+      out.push({ model: p.name, mid: p.id, label: z, price: p.price, first, left, has: !!st, webQ: 0, webRev: 0, ssQ: st ? Math.max(0, first - left) : 0 });
+    }));
+  }
+  return out;
+}
+function calc(b) {
+  const C = costOf(b), U = units(b);
+  const firstAll = U.reduce((a, u) => a + u.first, 0) || 1;
+  const invest = C.goods + C.duty + C.other + C.extra, unitCost = invest / firstAll;
+  const ch = (q, rev, fee) => {
+    const net = rev / 1.1, fees = rev * fee / 100, logi = q * (C.ship + C.pack), cogs = q * unitCost;
+    return { q, rev, net, fees, logi, cogs, profit: net - fees - logi - cogs, contrib: net - fees - logi };
+  };
+  const webQ = U.reduce((a, u) => a + u.webQ, 0), webRev = U.reduce((a, u) => a + u.webRev, 0);
+  const ssQ = U.reduce((a, u) => a + u.ssQ, 0), ssRev = U.reduce((a, u) => a + u.ssQ * u.price * (1 - C.ssDisc / 100), 0);
+  const web = ch(webQ, webRev, C.feeWeb), ss = ch(ssQ, ssRev, C.feeSS);
+  const tot = { q: webQ + ssQ, rev: webRev + ssRev, profit: web.profit + ss.profit, contrib: web.contrib + ss.contrib, net: web.net + ss.net };
+  const models = {};
+  U.forEach(u => {
+    const m = models[u.mid] ||= { name: u.model, first: 0, sold: 0, left: 0, rev: 0, profit: 0 };
+    const sr = u.ssQ * u.price * (1 - C.ssDisc / 100);
+    const pw = ch(u.webQ, u.webRev, C.feeWeb).profit + ch(u.ssQ, sr, C.feeSS).profit;
+    m.first += u.first; m.sold += u.webQ + u.ssQ; m.left += u.left; m.rev += u.webRev + sr; m.profit += pw;
+  });
+  const leftAll = U.reduce((a, u) => a + u.left, 0), avgPrice = U.reduce((a, u) => a + u.price * u.first, 0) / firstAll;
+  const perUnitContrib = avgPrice / 1.1 - avgPrice * C.feeSS / 100 - C.ship - C.pack;
+  return { C, U, firstAll, invest, unitCost, web, ss, tot, models, leftAll, breakEven: perUnitContrib > 0 ? Math.ceil(invest / perUnitContrib) : null, missing: U.filter(u => !u.has).length };
+}
+function renderStats() {
+  const R = calc(BRAND), pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '0%';
+  const sign = n => `<span class="${n >= 0 ? 'up' : 'down'}">${n < 0 ? '−' : ''}${won(Math.abs(Math.round(n)))}</span>`;
+  $('statsAt').textContent = (BRAND === 'bombata' ? '봄바타 코리아' : '리아 메노르카') + ' · ' + new Date().toLocaleString('ko-KR') + ' 기준 · 매출은 VAT 포함, 이익은 VAT·수수료·택배·원가를 뺀 추정';
+  const k = [
+    ['총 매출', won(Math.round(R.tot.rev)), `홈페이지 ${won(R.web.rev)} · 스마트스토어 ${won(Math.round(R.ss.rev))}`],
+    ['순이익 (추정)', sign(R.tot.profit), `매출 대비 ${R.tot.rev ? Math.round(R.tot.profit / (R.tot.rev / 1.1) * 100) : 0}% (VAT 제외 기준)`],
+    ['판매 수량', `${R.tot.q} / ${R.firstAll}개`, `판매율 ${pct(R.tot.q, R.firstAll)}`],
+    ['남은 재고', R.leftAll + '개', `원가 기준 ${won(Math.round(R.leftAll * R.unitCost))}`],
+    ['투자금 회수', pct(Math.max(0, R.tot.contrib), R.invest), `손익분기 약 ${R.breakEven ?? '—'}개 판매`],
+  ];
+  $('sKpis').innerHTML = k.map(([a, b, c]) => `<div class="kpi big"><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('');
+  $('sChannel').innerHTML = [['홈페이지 (자동 집계)', R.web], ['스마트스토어 등 (−1 버튼 반영분, 정가 기준)', R.ss]]
+    .map(([n, c]) => `<tr><td>${n}</td><td class="num">${c.q}</td><td class="num">${won(Math.round(c.rev))}</td><td class="num">${sign(c.profit)}</td></tr>`).join('')
+    + `<tr class="sub"><td>합계</td><td class="num">${R.tot.q}</td><td class="num">${won(Math.round(R.tot.rev))}</td><td class="num">${sign(R.tot.profit)}</td></tr>`;
+  const back = Math.max(0, R.tot.contrib);
+  $('sInvest').innerHTML = [
+    ['들어간 돈 합계 (상품·운임·관세·통관·기타)', won(Math.round(R.invest))],
+    ['한 개당 원가', won(Math.round(R.unitCost))],
+    ['지금까지 회수 (매출 − VAT − 수수료 − 택배·포장)', won(Math.round(back))],
+    ['아직 회수 안 된 돈', won(Math.round(Math.max(0, R.invest - back)))],
+    ['다 팔면 예상 순이익 (정가 기준)', sign(R.U.reduce((a, u) => a + u.first * u.price, 0) / 1.1 - R.U.reduce((a, u) => a + u.first * u.price, 0) * R.C.feeSS / 100 - R.firstAll * (R.C.ship + R.C.pack) - R.invest)],
+  ].map(([a, b]) => `<tr><td>${a}</td><td class="num">${b}</td></tr>`).join('');
+  const ms = Object.values(R.models);
+  $('sModel').innerHTML = ms.map(m => `<tr><td>${esc(m.name)}</td><td class="num">${m.first}</td><td class="num">${m.sold}</td><td class="num">${m.left}</td>
+      <td>${pct(m.sold, m.first)}<div class="bar"><i style="width:${m.first ? Math.min(100, m.sold / m.first * 100) : 0}%"></i></div></td>
+      <td class="num">${won(Math.round(m.rev))}</td><td class="num">${sign(m.profit)}</td><td class="num">${won(Math.round(m.left * R.unitCost))}</td></tr>`).join('')
+    + `<tr class="tot"><td>합계</td><td class="num">${R.firstAll}</td><td class="num">${R.tot.q}</td><td class="num">${R.leftAll}</td><td>${pct(R.tot.q, R.firstAll)}</td><td class="num">${won(Math.round(R.tot.rev))}</td><td class="num">${won(Math.round(R.tot.profit))}</td><td class="num">${won(Math.round(R.leftAll * R.unitCost))}</td></tr>`;
+  // 월별 매출: 홈페이지 결제는 주문일 기준, 스마트스토어(−1 버튼)는 날짜 기록이 없어 합계로만 표시
+  const mon = {};
+  if (BRAND === 'bombata') salesOrders(false).forEach(o => { const k2 = (o.created_at || '').slice(0, 7); mon[k2] = (mon[k2] || 0) + o.amount; });
+  const keys = Object.keys(mon).sort().slice(-12), mx = Math.max(1, ...keys.map(x => mon[x]), R.ss.rev);
+  $('sMonth').innerHTML = (keys.length ? keys.map(x => `<div class="hbar"><span>${x.replace('-', '년 ')}월</span><div class="bar"><i style="width:${mon[x] / mx * 100}%"></i></div><span class="v">${won(mon[x])}</span></div>`).join('') : '<div class="hbar"><span class="small">홈페이지 결제 없음</span><span></span><span></span></div>')
+    + (R.ss.q ? `<div class="hbar"><span>스마트스토어 등</span><div class="bar"><i style="width:${R.ss.rev / mx * 100}%;background:#6f8a6a"></i></div><span class="v">${won(Math.round(R.ss.rev))}</span></div>` : '')
+    + '<div class="small" style="padding:8px 14px 12px">홈페이지는 결제일 기준 월별, 스마트스토어 등은 날짜 기록이 없어 누적 합계입니다.</div>';
+  const top = R.U.filter(u => u.webQ + u.ssQ > 0).sort((a, b) => (b.webQ + b.ssQ) - (a.webQ + a.ssQ)).slice(0, 8), tmax = Math.max(1, ...top.map(u => u.webQ + u.ssQ));
+  $('sTop').innerHTML = top.length ? top.map(u => `<div class="hbar"><span>${esc(u.model.replace(/ \(.*\)| 노트북 가방/g, ''))}<br><span class="small">${esc(BRAND === 'ria' ? u.label + ' 사이즈' : u.label)}</span></span><div class="bar"><i style="width:${(u.webQ + u.ssQ) / tmax * 100}%"></i></div><span class="v">${u.webQ + u.ssQ}개</span></div>`).join('')
+    : '<div class="hbar"><span class="small">아직 판매 없음</span><span></span><span></span></div>';
+  $('brandNote').textContent = R.missing ? `재고 등록 안 된 항목 ${R.missing}개 — 아래 「1차 입고 수량으로 맞추기」를 한 번 눌러 주세요.` : '';
+  renderCost();
+}
+function renderCost() {
+  const C = costOf(BRAND);
+  $('costGrid').innerHTML = COST_LABEL.map(([k, l]) => `<label>${l}<input type="number" step="any" data-cost="${k}" value="${C[k]}"></label>`).join('')
+    + `<label>&nbsp;<button class="btn line sm" id="costReset" type="button">기본값으로</button></label>`;
+  $('costNote').textContent = COST_NOTE[BRAND];
+}
+$('costGrid').addEventListener('change', e => {
+  const i = e.target.closest('[data-cost]'); if (!i) return;
+  const C = costOf(BRAND), v = Number(i.value); if (!Number.isFinite(v) || v < 0) return alert('0 이상의 숫자를 넣어 주세요.');
+  C[i.dataset.cost] = v; saveCost(BRAND, C); renderStats();
+});
+$('costGrid').addEventListener('click', e => { if (e.target.id === 'costReset') { try { localStorage.removeItem('elmo_cost_' + BRAND); } catch (x) {} renderStats(); } });
+$('brandsw').addEventListener('click', e => {
+  const b = e.target.closest('[data-b]'); if (!b) return;
+  BRAND = b.dataset.b; try { localStorage.setItem('elmo_brand', BRAND); } catch (x) {}
+  applyBrand();
+});
+function applyBrand() {
+  document.querySelectorAll('#brandsw button').forEach(x => x.classList.toggle('on', x.dataset.b === BRAND));
+  document.querySelectorAll('[data-brand]').forEach(x => x.hidden = x.dataset.brand !== BRAND);
+  renderStats(); if (BRAND === 'ria') renderRiaStock();
+}
+try { const sb = localStorage.getItem('elmo_brand'); if (sb === 'ria' || sb === 'bombata') BRAND = sb; } catch (x) {}
+
+/* ---------- 리아 재고 ---------- */
+function renderRiaStock() {
+  const rows = [];
+  RIA.products.forEach(p => RIA.sizes.forEach(z => {
+    const s = stRow(p.id, z) || { qty: 0, missing: true };
+    const tag = s.missing ? '<span class="tag bad">등록 안 됨</span>' : s.qty === 0 ? '<span class="tag bad">품절</span>' : s.qty === 1 ? '<span class="tag warn">1켤레 남음</span>' : `<span class="tag ok">${s.qty}켤레</span>`;
+    rows.push(`<tr><td>${esc(p.name)} <span class="small">${esc(p.group)}</span></td><td class="small">${esc(p.ref)}</td><td>${z}</td><td class="num">${RIA.perSize}</td>
+      <td class="num"><input class="q" type="number" min="0" step="1" value="${s.qty}" data-p="${p.id}" data-c="${z}"></td><td>${tag}</td>
+      <td><button class="btn sm" data-save="${p.id}|${z}">저장</button><span class="saved"></span></td>
+      <td style="white-space:nowrap"><button class="btn line sm" data-adj="${p.id}|${z}|-1">판매 −1</button> <button class="btn line sm" data-adj="${p.id}|${z}|1">반품 입고 +1</button>${s.note ? `<div class="small">${esc(s.note)}</div>` : ''}</td></tr>`);
+  }));
+  $('riaStock').innerHTML = rows.join('');
+}
+$('riaStock').addEventListener('click', async e => {
+  const sv = e.target.closest('[data-save]'), adj = e.target.closest('[data-adj]');
+  if (!sv && !adj) return;
+  const btn = sv || adj, [pid, z, d] = btn.dataset[sv ? 'save' : 'adj'].split('|');
+  const p = RIA.products.find(x => x.id === pid);
+  let qty, note;
+  if (sv) {
+    qty = Number($('riaStock').querySelector(`input[data-p="${pid}"][data-c="${z}"]`).value);
+    if (!Number.isInteger(qty) || qty < 0) return alert('0 이상의 정수를 입력하세요.');
+  } else if (!confirm(`${p.name} · ${z} 사이즈\n${Number(d) < 0 ? '판매 −1' : '반품 입고 +1'} 반영할까요?`)) return;
+  btn.disabled = true;
+  try {
+    if (adj) {
+      DATA = await api({ action: 'list' });
+      const cur = stRow(pid, z) || { qty: 0 };
+      qty = cur.qty + Number(d);
+      if (qty < 0) throw new Error('남은 수량이 0이라 더 뺄 수 없습니다.');
+      const stamp = new Date().toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+      note = (`${stamp} ${Number(d) < 0 ? '판매 −1' : '반품 입고 +1'} → ${qty}` + (cur.note ? ' | ' + cur.note : '')).slice(0, 200);
+    }
+    const { row } = await api({ action: 'setStock', product_id: pid, color_key: z, qty, note });
+    const i = DATA.stock.findIndex(x => x.product_id === pid && x.color_key === z);
+    i >= 0 ? DATA.stock[i] = row : DATA.stock.push(row);
+    render();
+  } catch (ex) { alert(ex.message); btn.disabled = false; }
+});
+$('applyRia').onclick = async () => {
+  if (!confirm('리아 9종 × 사이즈 36·37·38 = 27칸의 남은 수량을 각 3켤레(합계 81켤레)로 맞춥니다.\n이미 판매·반품을 반영했다면 그 기록은 사라지니, 처음 한 번만 누르세요.\n진행할까요?')) return;
+  const b = $('applyRia'); b.disabled = true;
+  try {
+    for (const p of RIA.products) for (const z of RIA.sizes) {
+      const { row } = await api({ action: 'setStock', product_id: p.id, color_key: z, qty: RIA.perSize, note: `1차 입고 ${RIA.perSize}켤레 기준으로 설정(${new Date().toLocaleDateString('ko-KR')})` });
+      const i = DATA.stock.findIndex(x => x.product_id === p.id && x.color_key === z);
+      i >= 0 ? DATA.stock[i] = row : DATA.stock.push(row);
+    }
+    render(); alert('완료: 27칸, 합계 81켤레');
+  } catch (ex) { alert('중간에 멈췄습니다: ' + ex.message + '\n다시 누르면 처음부터 다시 맞춥니다.'); }
+  b.disabled = false;
+};
+
 if (KEY) load().catch(() => { sessionStorage.removeItem('bk_admin'); KEY = ''; });
 </script>
 </body>
