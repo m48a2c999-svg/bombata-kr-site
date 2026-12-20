@@ -192,8 +192,9 @@ function renderKpis() {
   const k = [
     ['실결제 매출(누적)', won(real.reduce((a, o) => a + o.amount, 0)), `테스트 포함 ${won(withTest.reduce((a, o) => a + o.amount, 0))}`],
     ['판매 수량(실결제)', qty(real) + '개', `테스트 포함 ${qty(withTest)}개`],
-    ['오늘 결제', done.filter(o => new Date(o.created_at).toDateString() === today).length + '건', ''],
-    ['출고 대기', done.filter(o => ['출고대기', '출고준비'].includes(o.fulfillment || '출고대기')).length + '건', ''],
+    ['오늘 결제', done.filter(o => !o.test_mode && new Date(o.created_at).toDateString() === today).length + '건', ''],
+    ['출고 대기', done.filter(o => !o.test_mode && ['출고대기', '출고준비'].includes(o.fulfillment || '출고대기')).length + '건',
+      (n => n ? `테스트 주문 ${n}건 제외` : '')(done.filter(o => o.test_mode && ['출고대기', '출고준비'].includes(o.fulfillment || '출고대기')).length)],
     ['남은 재고', left + '개', `품절 컬러 ${out}개`],
   ];
   $('kpis').innerHTML = k.map(([a, b, c]) => `<div class="kpi"><span>${a}</span><b>${b}</b>${c ? `<span>${c}</span>` : ''}</div>`).join('');
