@@ -90,7 +90,7 @@ function productLd(p) {
     material: p.material.split(' · ')[0],
     size: `${p.dims}, ${p.laptop}`,
     weight: { '@type': 'QuantitativeValue', value: 0.8, unitCode: 'KGM' },
-    category: '노트북 가방',
+    category: { '@type': 'CategoryCode', inCodeSet: 'https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt', codeValue: '101', name: 'Luggage & Bags > Briefcases' },
     offers: offerLd(p),
   };
 }
