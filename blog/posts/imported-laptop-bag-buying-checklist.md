@@ -53,7 +53,7 @@ image: /assets/og.jpg?v=2
 - 판매·수입: 엘모컴퍼니가 이탈리아 제조사와 직접 거래해 수입합니다.
 - 정식 수입: 정식 수입신고를 거친 제품만 판매합니다.
 - 교환·반품·A/S: 국내에서 엘모컴퍼니가 직접 처리합니다.
-- 출고 일정: 이탈리아 본사에서 12월 중순 배로 출발하는 물량으로, 2027년 2월 중순부터 결제 순서대로 순차 출고 예정입니다. 출고 전에는 문자로 안내합니다.
+- 출고 일정: 이탈리아 본사에서 12월 말 배로 출발하는 물량으로, 2027년 2월 중순부터 결제 순서대로 순차 출고 예정입니다. 출고 전에는 문자로 안내합니다.
 - 환불: 출고 전에는 언제든 전액 환불할 수 있습니다.
 
 패브릭 일곱 가지(100gr 패딩, 벨루토, 테디, 트위드, 에코 카모시오, 나일론 2.0, 타오르미나)는 모두 159,000원, 무료배송입니다.
@@ -114,7 +114,7 @@ Bombata laptop bags are made by Extreme Design srl in Prato, Tuscany, Italy. Her
 - Seller and importer: ELMO COMPANY imports directly from the Italian manufacturer.
 - Formal import: only products that went through a formal import declaration are sold.
 - Exchanges, returns and repairs: handled directly by ELMO COMPANY in Korea.
-- Shipping: this stock leaves the Italian head office by sea in mid-December, and orders are scheduled to ship from mid-February 2027 in the order they were paid. We send a text message before shipping.
+- Shipping: this stock leaves the Italian head office by sea in late December, and orders are scheduled to ship from mid-February 2027 in the order they were paid. We send a text message before shipping.
 - Refunds: you can get a full refund at any time before your order ships.
 
 All seven fabrics (100gr padded, Velluto, Teddy, Tweed, Eco Camoscio, Nylon 2.0 and Taormina) are 159,000 won with free shipping.

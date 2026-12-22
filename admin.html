@@ -404,19 +404,16 @@ const RIA = {
     { id: 'ria-p09', ref: '37500', name: '브론즈 오닉스 하이 웨지', group: '하이 웨지', price: 169000 },
   ],
 };
-// 비용 기본값 — 확정된 것과 추정을 나눠 표시. 실제 금액이 나오면 설정 칸에서 고치면 됩니다.
+// 이 파일은 누구나 볼 수 있으므로 매입가·송금액을 적지 않습니다. 금액은 아래 설정 칸에 넣으면 그 브라우저에만 저장됩니다.
 const COST_DEFAULT = {
-  bombata: { goods: 6316263, duty: 500000, other: 450000, extra: 0, feeWeb: 3.4, feeSS: 5.6, ship: 3500, pack: 1000, ssDisc: 0 },
-  ria: { goods: 4575825, duty: 0, other: 800000, extra: 0, feeWeb: 3.4, feeSS: 5.6, ship: 3500, pack: 1500, ssDisc: 0 },
+  bombata: { goods: 0, duty: 0, other: 0, extra: 0, feeWeb: 3.4, feeSS: 5.6, ship: 3500, pack: 1000, ssDisc: 0 },
+  ria: { goods: 0, duty: 0, other: 0, extra: 0, feeWeb: 3.4, feeSS: 5.6, ship: 3500, pack: 1500, ssDisc: 0 },
 };
 const COST_LABEL = [
   ['goods', '상품·운임 송금액 (원)'], ['duty', '관세 (원)'], ['other', '통관·국내 운송·관세사 (원)'], ['extra', '기타 비용 — 박스·더스트백 등 (원)'],
   ['feeWeb', '홈페이지 결제 수수료 (%)'], ['feeSS', '스마트스토어 수수료 (%)'], ['ship', '택배비 1건 (원)'], ['pack', '포장비 1개 (원)'], ['ssDisc', '스마트스토어 평균 할인 (%)'],
 ];
-const COST_NOTE = {
-  bombata: '확정: 송금액 6,316,263원(12/4 KB 송금, 운임 포함). 추정: 관세 약 50만 원(8%), 통관·운송 45만 원 — 통관 후 실제 금액으로 고치세요.',
-  ria: '모두 추정: 상품 €3,050.55 × 1,500원, 운송·통관 80만 원(FCA라 운임 별도), 관세 0원(한-EU FTA 원산지 신고 전제) — 송금·통관 후 실제 금액으로 고치세요.',
-};
+const COST_NOTE = '금액은 이 브라우저에만 저장됩니다(다른 기기에서는 한 번 더 입력). 관세·통관비는 실제 금액이 나오면 고치세요.';
 let BRAND = 'bombata';
 const costOf = b => { let o = {}; try { o = JSON.parse(localStorage.getItem('elmo_cost_' + b) || '{}'); } catch (e) {} return { ...COST_DEFAULT[b], ...o }; };
 const saveCost = (b, o) => { try { localStorage.setItem('elmo_cost_' + b, JSON.stringify(o)); } catch (e) {} };
@@ -501,6 +498,7 @@ function renderStats() {
   const top = R.U.filter(u => u.webQ + u.ssQ > 0).sort((a, b) => (b.webQ + b.ssQ) - (a.webQ + a.ssQ)).slice(0, 8), tmax = Math.max(1, ...top.map(u => u.webQ + u.ssQ));
   $('sTop').innerHTML = top.length ? top.map(u => `<div class="hbar"><span>${esc(u.model.replace(/ \(.*\)| 노트북 가방/g, ''))}<br><span class="small">${esc(BRAND === 'ria' ? u.label + ' 사이즈' : u.label)}</span></span><div class="bar"><i style="width:${(u.webQ + u.ssQ) / tmax * 100}%"></i></div><span class="v">${u.webQ + u.ssQ}개</span></div>`).join('')
     : '<div class="hbar"><span class="small">아직 판매 없음</span><span></span><span></span></div>';
+  if (!R.C.goods) $('statsAt').textContent += ' · ⚠ 원가 미입력 — 이익 숫자는 아직 맞지 않습니다';
   $('brandNote').textContent = R.missing ? `재고 등록 안 된 항목 ${R.missing}개 — 「1차 입고 수량으로 맞추기」를 한 번 눌러 주세요.` : '';
   renderCost();
 }
@@ -508,7 +506,7 @@ function renderCost() {
   const C = costOf(BRAND);
   $('costGrid').innerHTML = COST_LABEL.map(([k, l]) => `<label>${l}<input type="number" step="any" data-cost="${k}" value="${C[k]}"></label>`).join('')
     + `<label>&nbsp;<button class="btn line sm" id="costReset" type="button">기본값으로</button></label>`;
-  $('costNote').textContent = COST_NOTE[BRAND];
+  $('costNote').textContent = (C.goods ? '' : '⚠ 상품·운임 송금액이 비어 있어 이익이 실제보다 크게 보입니다. 금액을 입력해 주세요. ') + COST_NOTE;
 }
 $('costGrid').addEventListener('change', e => {
   const i = e.target.closest('[data-cost]'); if (!i) return;
