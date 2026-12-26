@@ -25,7 +25,7 @@ image: /assets/og.jpg?v=2
 - 니트와 캐주얼을 즐겨 입는다면 따뜻한 색이나 질감이 보이는 겉감
 - 잘 모르겠다면 옷 색을 덜 타는 중간 톤
 
-봄바타 일곱 가지 겉감은 모두 합쳐 15가지 색으로 나뉩니다. 색을 맞추는 방법은 [출근룩과 노트북 가방 색 맞추기](/blog/laptop-bag-color-work-outfit/)에서 더 자세히 볼 수 있습니다.
+봄바타는 겉감마다 고를 수 있는 색이 1~4가지로 다릅니다. 색을 맞추는 방법은 [출근룩과 노트북 가방 색 맞추기](/blog/laptop-bag-color-work-outfit/)에서 더 자세히 볼 수 있습니다.
 
 ## 3. 계절과 겉감을 함께 봅니다
 
@@ -59,7 +59,7 @@ image: /assets/og.jpg?v=2
 
 ## 한 줄 정리
 
-**선물용 노트북 가방은 받는 사람의 노트북 크기, 옷차림, 계절, 들고 다니는 시간, 교환 방법 순서로 고르면 실패가 줄어듭니다.** 일곱 가지 겉감과 15가지 색은 [컬렉션](/#collection)에서, 겨울 느낌이 나는 겉감은 [트위드](/bags/tweed/)에서 볼 수 있습니다.
+**선물용 노트북 가방은 받는 사람의 노트북 크기, 옷차림, 계절, 들고 다니는 시간, 교환 방법 순서로 고르면 실패가 줄어듭니다.** 일곱 가지 겉감과 색은 [컬렉션](/#collection)에서, 겨울 느낌이 나는 겉감은 [트위드](/bags/tweed/)에서 볼 수 있습니다.
 
 ---
 
@@ -83,7 +83,7 @@ The guide is **the colors they wear most often**, not the giver's taste.
 - If they like knits and casual wear, a warm color or a fabric with visible texture
 - If you're not sure, a mid-tone that goes with most outfits
 
-Bombata's seven fabrics come in 15 colors in all. There's more on matching colors in [our post on matching your bag to your work outfit](/blog/laptop-bag-color-work-outfit/).
+Each Bombata fabric comes in one to four colors. There's more on matching colors in [our post on matching your bag to your work outfit](/blog/laptop-bag-color-work-outfit/).
 
 ### 3. Think about the season and the fabric together
 The outer fabric sets both the seasonal feel and how the bag is cared for. Think about when they'll receive it and the season they'll carry it most.
@@ -113,4 +113,4 @@ A gift might not be to the other person's liking. So it's worth checking **where
 If the gift is for a set date, check the shipping schedule before you choose. All seven fabrics are 159,000 won with free shipping.
 
 ### In one line
-**Choose a gift laptop bag in this order — their laptop size, their clothes, the season, how long they carry it, and how exchanges work — and you'll rarely go wrong.** See all seven fabrics and 15 colors in the [collection](/#collection), or a fabric with a winter feel in [Tweed](/bags/tweed/).
+**Choose a gift laptop bag in this order — their laptop size, their clothes, the season, how long they carry it, and how exchanges work — and you'll rarely go wrong.** See all seven fabrics and their colors in the [collection](/#collection), or a fabric with a winter feel in [Tweed](/bags/tweed/).
